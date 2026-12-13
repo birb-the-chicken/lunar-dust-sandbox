@@ -13,6 +13,7 @@ const stars=new Uint8Array(N);
 const phase=new Float32Array(N);
 const haloMap=new Float32Array(N);
 const countEl=document.getElementById('count');
+const cratersEl=document.getElementById('craters');
 const resetBtn=document.getElementById('reset');
 const phaseEl=document.getElementById('phase');
 const phaseName=document.getElementById('phaseName');
@@ -75,7 +76,7 @@ function updateMoon(){
   if(!phaseEl||!phaseName)return;
   const f=clamp(Number(phaseEl.value)/100,0,1);
   const illum=(1-Math.cos(2*Math.PI*f))/2;
-  moonLit=0.28+0.72*illum;
+  moonLit=0.7+0.3*illum;
   moonHalo=clamp((illum-0.85)/0.15,0,1);
   let name;
   if(f<0.03||f>0.97)name='New moon';
@@ -138,6 +139,7 @@ resetBtn.addEventListener('click',function(){
   craterCount=0;
   grains=0;
   countEl.textContent='0';
+  cratersEl.textContent='0';
 });
 function pourFrame(){
   for(let n=0;n<14;n++){
@@ -174,7 +176,7 @@ function findCrater(){
     if(h<34)continue;
     let nb=0;
     for(let dx=-3;dx<=3;dx++){if(dx!==0&&hs[x+dx]>nb)nb=hs[x+dx];}
-    if(h<nb+2)continue;
+    if(h<nb)continue;
     let near=false;
     for(let i=0;i<craters.length;i++){if(Math.abs(craters[i].x-x)<14){near=true;break;}}
     if(near)continue;
@@ -244,10 +246,10 @@ function render(){
       const p=k*4;
       if(cells[k]){
         g++;
-        const top=(y===0||cells[k-W]===0)?28:0;
+        const top=(y===0||cells[k-W]===0)?34:0;
         const moving=fresh[k]===tick?14:0;
-        const v=(160+shade[k]*0.5+top+moving)*moonLit;
-        px[p]=v;px[p+1]=v-6*moonLit;px[p+2]=v-16*moonLit;px[p+3]=255;
+        const v=(170+shade[k]*0.6)*moonLit+top+moving;
+        px[p]=v;px[p+1]=v-6*moonLit-top*0.1;px[p+2]=v-16*moonLit-top*0.2;px[p+3]=255;
       }else{
         const s=stars[k];
         const tw=s?0.75+0.25*Math.sin(t+phase[k]):1;
@@ -306,6 +308,7 @@ function frame(){
   if(audio){pileH=pileHeight();playPuff();}
   render();
   countEl.textContent=String(grains);
+  cratersEl.textContent=String(craterCount);
   requestAnimationFrame(frame);
 }
 setGravity('down');
