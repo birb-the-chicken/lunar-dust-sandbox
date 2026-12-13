@@ -1,18 +1,1 @@
-<!DOCTYPE html>
-<html lang='en'>
-<head>
-<meta charset='utf-8'>
-<meta name='viewport' content='width=device-width,initial-scale=1'>
-<title>Lunar Dust Sandbox</title>
-<link rel='stylesheet' href='style.css'>
-</head>
-<body>
-<h1>Lunar Dust Sandbox</h1>
-<canvas id='sand'></canvas>
-<div class='bar'><label for='phase'>Moon phase</label><input type='range' id='phase' min='0' max='100' value='50' style='accent-color:#8fa6ff;width:160px'><span id='phaseName'>Full moon</span></div>
-<div class='bar' id='grav'><span>Gravity:</span><button data-g='down' aria-pressed='true'>Down</button><button data-g='left' aria-pressed='false'>Left</button><button data-g='right' aria-pressed='false'>Right</button><button data-g='float' aria-pressed='false'>Low gravity</button></div>
-<div class='bar'><span>Grains: <b id='count'>0</b></span><button id='reset'>Clear dust</button></div>
-<p>Hold and drag on the night sky to pour moon dust onto the plain.</p>
-<script src='sand.js'></script>
-</body>
-</html>
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Lunar Dust Sandbox</title><link rel='stylesheet' href='style.css'></head><body><h1>Lunar Dust Sandbox</h1><canvas id='sand' role='img' aria-label='Moon dust plain. Hold and drag on the night sky to pour dust.'></canvas><div class='bar'><label for='phase'>Moon phase</label><input type='range' id='phase' min='0' max='100' value='50' style='accent-color:#8fa6ff;width:160px'><span id='phaseName'>Full moon</span></div><div class='bar' id='grav'><span>Gravity:</span><button data-g='down' aria-pressed='true'>Down</button><button data-g='left' aria-pressed='false'>Left</button><button data-g='right' aria-pressed='false'>Right</button><button data-g='float' aria-pressed='false'>Low gravity</button></div><div class='bar' id='stats' aria-live='polite'><span>Grains: <b id='count'>0</b></span><span title='A crater forms when a dust pile gets tall, then slowly refills'>Craters: <b id='craters'>0</b></span><button id='reset'>Clear dust</button></div><p>Hold and drag on the night sky to pour moon dust onto the plain. Tall piles sink into craters.</p><script src='sand.js'></script></body></html>
