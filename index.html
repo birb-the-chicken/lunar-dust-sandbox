@@ -9,6 +9,8 @@
 <body>
 <h1>Lunar Dust Sandbox</h1>
 <canvas id='sand'></canvas>
+<div class='bar'><label for='phase'>Moon phase</label><input type='range' id='phase' min='0' max='100' value='50' style='accent-color:#8fa6ff;width:160px'><span id='phaseName'>Full moon</span></div>
+<div class='bar' id='grav'><span>Gravity:</span><button data-g='down' aria-pressed='true'>Down</button><button data-g='left' aria-pressed='false'>Left</button><button data-g='right' aria-pressed='false'>Right</button><button data-g='float' aria-pressed='false'>Low gravity</button></div>
 <div class='bar'><span>Grains: <b id='count'>0</b></span><button id='reset'>Clear dust</button></div>
 <p>Hold and drag on the night sky to pour moon dust onto the plain.</p>
 <script src='sand.js'></script>
