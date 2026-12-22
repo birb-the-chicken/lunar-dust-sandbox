@@ -24,6 +24,7 @@ let gravX=0,gravY=1,floaty=false,gravMode='down';
 let audio=null,master=null,noiseBuf=null,nextPuff=0,landings=0,pileH=0;
 const craters=[];
 function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+function newTone(){return 1+Math.floor(rnd()*200);}
 for(let i=0;i<N;i++){shade[i]=Math.floor(rnd()*24);if(rnd()<0.02){stars[i]=40+Math.floor(rnd()*160);phase[i]=rnd()*6.28;}}
 for(let y=0;y<H;y++){for(let x=0;x<W;x++){const d=Math.hypot(x-W*0.5,y+6)/(H*0.85);haloMap[y*W+x]=d<1?(1-d)*(1-d):0;}}
 function clamp(v,a,b){return v<a?a:(v>b?b:v);}
@@ -114,7 +115,7 @@ function spawn(x,y){
     const yy=y-d;
     if(yy<0)return false;
     const k=yy*W+x;
-    if(cells[k]===0){cells[k]=1;fresh[k]=tick;return true;}
+    if(cells[k]===0){cells[k]=newTone();fresh[k]=tick;return true;}
   }
   return false;
 }
@@ -194,7 +195,8 @@ function refillCraters(){
 }
 function moveAt(x,y,gx,gy,pm){
   const k=y*W+x;
-  if(cells[k]!==1)return;
+  const tone=cells[k];
+  if(tone===0)return;
   const bx=x+gx,by=y+gy;
   const inB=bx>=0&&bx<W&&by>=0&&by<H;
   const blocked=!inB||cells[by*W+bx]!==0;
@@ -202,8 +204,7 @@ function moveAt(x,y,gx,gy,pm){
   if(!inB)return;
   if(pm<1&&rnd()>pm)return;
   const b=by*W+bx;
-  if(cells[b]===0){cells[b]=1;fresh[b]=tick;cells[k]=0;return;}
-  if(rnd()<0.25)return;
+  if(cells[b]===0){cells[b]=tone;fresh[b]=tick;cells[k]=0;return;}
   const ax=bx-gy,ay=by+gx;
   const dx2=bx+gy,dy2=by-gx;
   const canA=ax>=0&&ax<W&&ay>=0&&ay<H&&cells[ay*W+ax]===0;
@@ -213,7 +214,7 @@ function moveAt(x,y,gx,gy,pm){
   else if(canA)tx=ay*W+ax;
   else if(canB)tx=dy2*W+dx2;
   if(tx<0)return;
-  cells[tx]=1;fresh[tx]=tick;cells[k]=0;
+  cells[tx]=tone;fresh[tx]=tick;cells[k]=0;
 }
 function step(){
   tick++;
@@ -248,7 +249,10 @@ function render(){
         g++;
         const top=(y===0||cells[k-W]===0)?34:0;
         const moving=fresh[k]===tick?14:0;
-        const v=(170+shade[k]*0.6)*moonLit+top+moving;
+        const tone=cells[k]-100;
+        const base=150+tone*0.35;
+        const glint=cells[k]%11===0?9:0;
+        const v=(base+shade[k]*0.6+glint)*moonLit+top+moving;
         px[p]=v;px[p+1]=v-6*moonLit-top*0.1;px[p+2]=v-16*moonLit-top*0.2;px[p+3]=255;
       }else{
         const s=stars[k];
