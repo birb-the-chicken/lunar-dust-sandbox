@@ -1,6 +1,6 @@
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 30%,#14204a 0%,#070a18 70%);color:#cfd6ea;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+body{margin:0;min-height:100vh;background:radial-gradient(1px 1px at 12% 18%,#ffffffcc 50%,transparent 51%),radial-gradient(1px 1px at 71% 62%,#ffffffaa 50%,transparent 51%),radial-gradient(1.5px 1.5px at 38% 84%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 88% 11%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 25% 52%,#ffffff88 50%,transparent 51%),radial-gradient(1px 1px at 58% 33%,#ffffff99 50%,transparent 51%),radial-gradient(ellipse at 50% 30%,#18275a 0%,#0b1130 45%,#050815 85%);color:#cfd6ea;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
 h1{font-size:22px;margin:0;font-weight:normal;letter-spacing:2px;text-shadow:0 0 12px #4a6cff55}
-#sand{width:min(92vw,640px);height:auto;image-rendering:pixelated;touch-action:none;cursor:crosshair;border:1px solid #223;border-radius:4px;box-shadow:0 0 24px #1b2a5a;display:block}
+#sand{width:min(92vw,640px);height:auto;image-rendering:pixelated;touch-action:none;cursor:crosshair;border:1px solid #223;border-radius:4px;box-shadow:0 0 30px #3a58c055,0 0 90px #1b2a5a99;display:block}
 .bar{display:flex;gap:16px;align-items:center}
 b{color:#ffffff}
 button{background:#1d2748;color:#e6ebff;border:1px solid #3a4a80;padding:6px 14px;border-radius:4px;cursor:pointer;font-size:14px}
