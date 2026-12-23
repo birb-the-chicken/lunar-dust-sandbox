@@ -202,9 +202,9 @@ function moveAt(x,y,gx,gy,pm){
   const blocked=!inB||cells[by*W+bx]!==0;
   if(blocked&&fresh[k]===tick-1)landings++;
   if(!inB)return;
-  if(pm<1&&rnd()>pm)return;
   const b=by*W+bx;
-  if(cells[b]===0){cells[b]=tone;fresh[b]=tick;cells[k]=0;return;}
+  // Only the float-mode straight fall is gated by pm (30%). Diagonal slides below are not gated by any random skip.
+  if(cells[b]===0){if(pm<1&&rnd()>pm)return;cells[b]=tone;fresh[b]=tick;cells[k]=0;return;}
   const ax=bx-gy,ay=by+gx;
   const dx2=bx+gy,dy2=by-gx;
   const canA=ax>=0&&ax<W&&ay>=0&&ay<H&&cells[ay*W+ax]===0;
