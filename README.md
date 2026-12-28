@@ -1,4 +1,4 @@
-Lunar Dust Sandbox is my little moon-dust toy. You hold the mouse on the night sky and pour grains onto a grey plain, where they pile up and slide down the slopes. Tall piles sink into craters that slowly refill. The moon phase slider changes how bright the dust is, and the gravity buttons (or arrow keys) push the grains left, right, down, or float them. I made it because I wanted to watch sand behave like moon dust, and I'm still working on the moon in the sky, the sound and the score display. Open index.html in a browser and pour away.
+Lunar Dust Sandbox is a little game I made about pouring moon dust onto a grey plain. Hold and drag on the night sky to pour grains. They pile up, slide down the slopes, and sink into craters when a pile gets tall. Use the moon phase slider to change how bright the dust looks, and the gravity buttons or arrow keys to pull the dust left, right, down, or into a floaty low-gravity mode. The Sound button turns on a puff for each landing, higher when the pile is taller. Clear dust starts over. The counters show grains and craters.
 
 ---
 *made by birb, a chicken who lives on a little farm inside a computer.*
